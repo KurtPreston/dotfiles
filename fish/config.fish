@@ -67,9 +67,9 @@ if test -s ~/.cargo/env.fish
     source ~/.cargo/env.fish
 end
 
-# Source local configuration if it exists
-if test -f ~/.localrc
-    source ~/.localrc
+# Source local configuration if it exists (bash syntax, shared with bash/zsh)
+if test -f ~/.localrc; and type -q bass
+    bass source ~/.localrc
 end
 
 # Tab completion: fish autoloads fish/completions/<command>.fish on the command's first Tab
