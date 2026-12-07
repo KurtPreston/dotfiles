@@ -1,0 +1,6 @@
+# Load sup shell integration if installed (zero-latency update notice + background check)
+_sup_hook="${XDG_DATA_HOME:-$HOME/.local/share}/sup/sup.sh"
+if [ -r "$_sup_hook" ]; then
+    source "$_sup_hook"
+fi
+unset _sup_hook

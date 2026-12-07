@@ -5,6 +5,13 @@
 
 set -e
 
+AUTO_YES=0
+for arg in "$@"; do
+    case "$arg" in
+        -y|--yes) AUTO_YES=1 ;;
+    esac
+done
+
 # Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -81,7 +88,23 @@ create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME_DIR/.tmux.conf"
 
 # Setup Git configuration
 echo -e "${GREEN}Setting up Git configuration...${NC}"
-"$DOTFILES_DIR/git/setup_gitconfig.sh"
+if [[ "$AUTO_YES" -eq 1 ]]; then
+    "$DOTFILES_DIR/git/setup_gitconfig.sh" --yes
+else
+    "$DOTFILES_DIR/git/setup_gitconfig.sh"
+fi
+
+# Register with sup (personal updater) so `sup` can track dotfiles updates
+SUP_TOOLS_DIR="${XDG_CONFIG_HOME:-$HOME_DIR/.config}/sup/tools.d"
+mkdir -p "$SUP_TOOLS_DIR"
+cat <<EOF > "$SUP_TOOLS_DIR/dotfiles.json"
+{
+  "name": "dotfiles",
+  "type": "git",
+  "dir": "$DOTFILES_DIR",
+  "post_update": "./install.sh --yes"
+}
+EOF
 
 # Check optional dependencies
 echo
