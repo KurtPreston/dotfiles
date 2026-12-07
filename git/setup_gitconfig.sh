@@ -5,6 +5,13 @@
 
 set -e
 
+AUTO_YES=0
+for arg in "$@"; do
+    case "$arg" in
+        -y|--yes) AUTO_YES=1 ;;
+    esac
+done
+
 # Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -103,11 +110,15 @@ create_gitconfig() {
 
 # Main logic
 if load_git_user_info; then
-    echo -e "${YELLOW}Found stored Git user info.${NC}"
-    read -p "Use stored info? (y/n): " -n 1 -r
-    echo
-    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
-        prompt_for_git_info
+    if [[ "$AUTO_YES" -eq 1 ]]; then
+        echo -e "${GREEN}Using stored Git user info (--yes).${NC}"
+    else
+        echo -e "${YELLOW}Found stored Git user info.${NC}"
+        read -p "Use stored info? (y/n): " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            prompt_for_git_info
+        fi
     fi
 else
     echo -e "${YELLOW}No stored Git user info found.${NC}"

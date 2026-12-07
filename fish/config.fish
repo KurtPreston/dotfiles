@@ -78,6 +78,9 @@ set -g fish_complete_path ~/.dotfiles/fish/completions $fish_complete_path
 # Source fzf integration (no-op if fzf not installed)
 source ~/.dotfiles/fish/fzf.fish
 
+# Source sup integration (no-op if sup not installed)
+source ~/.dotfiles/fish/sup.fish
+
 # Source fish prompt configuration
 source ~/.dotfiles/fish/prompt.fish
 
