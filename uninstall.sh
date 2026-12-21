@@ -86,6 +86,15 @@ while IFS= read -r -d '' link_path; do
     fi
 done < <(find "$HOME_DIR" -maxdepth 1 -type l -print0 2>/dev/null)
 
+# The scan below misses symlinked Neovim directories and custom XDG paths.
+NVIM_DIR="${XDG_CONFIG_HOME:-$HOME_DIR/.config}/nvim"
+if [[ -L "$HOME_DIR/.config" || -L "$NVIM_DIR" || "$NVIM_DIR" != "$HOME_DIR/.config/nvim" ]]; then
+    if is_dotfiles_symlink "$NVIM_DIR/init.vim"; then
+        remove_symlink "$NVIM_DIR/init.vim"
+        found_symlinks=true
+    fi
+fi
+
 # Also check for symlinks in common subdirectories
 for subdir in ".config" ".local" ".cache"; do
     if [[ -d "$HOME_DIR/$subdir" ]]; then

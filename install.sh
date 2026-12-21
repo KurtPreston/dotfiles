@@ -86,6 +86,22 @@ esac
 echo -e "${GREEN}Installing tmux configuration...${NC}"
 create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME_DIR/.tmux.conf"
 
+# Share one optional package so it only loads with this vimrc.
+NERDCOMMENTER="$HOME_DIR/.vim/pack/dotfiles/opt/nerdcommenter"
+if [[ ! -f "$NERDCOMMENTER/plugin/nerdcommenter.vim" ]]; then
+    git clone --depth 1 https://github.com/preservim/nerdcommenter.git "$NERDCOMMENTER"
+fi
+create_symlink "$DOTFILES_DIR/vim/vimrc" "$HOME_DIR/.vimrc"
+
+# Neovim rejects simultaneous Lua and Vimscript init files.
+NVIM_DIR="${XDG_CONFIG_HOME:-$HOME_DIR/.config}/nvim"
+if [[ -f "$NVIM_DIR/init.lua" ]]; then
+    echo -e "${YELLOW}Skipping Neovim configuration: $NVIM_DIR/init.lua exists${NC}"
+else
+    mkdir -p "$NVIM_DIR"
+    create_symlink "$DOTFILES_DIR/vim/vimrc" "$NVIM_DIR/init.vim"
+fi
+
 # Setup Git configuration
 echo -e "${GREEN}Setting up Git configuration...${NC}"
 if [[ "$AUTO_YES" -eq 1 ]]; then
