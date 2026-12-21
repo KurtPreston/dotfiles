@@ -87,9 +87,9 @@ echo -e "${GREEN}Installing tmux configuration...${NC}"
 create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME_DIR/.tmux.conf"
 
 # Share one optional package so it only loads with this vimrc.
-NERDCOMMENTER="$HOME_DIR/.vim/pack/dotfiles/opt/nerdcommenter"
-if [[ ! -f "$NERDCOMMENTER/plugin/nerdcommenter.vim" ]]; then
-    git clone --depth 1 https://github.com/preservim/nerdcommenter.git "$NERDCOMMENTER"
+TCOMMENT="$HOME_DIR/.vim/pack/dotfiles/opt/tcomment_vim"
+if [[ ! -f "$TCOMMENT/plugin/tcomment.vim" ]]; then
+    git clone --depth 1 https://github.com/tomtom/tcomment_vim.git "$TCOMMENT"
 fi
 create_symlink "$DOTFILES_DIR/vim/vimrc" "$HOME_DIR/.vimrc"
 

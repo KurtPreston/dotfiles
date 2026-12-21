@@ -9,4 +9,7 @@ endif
 set runtimepath+=~/.dotfiles/vim/after
 filetype plugin on
 syntax enable
-packadd! nerdcommenter
+
+packadd! tcomment_vim
+noremap <silent> <LocalLeader>cc :TComment<CR>
+noremap <silent> <LocalLeader>uc :TComment<CR>

@@ -21,7 +21,7 @@ The script will:
 - Create symlinks for the appropriate configuration files
 - Back up any existing configuration files
 - Install shared aliases
-- Clone [NERDCommenter](https://github.com/preservim/nerdcommenter) on first install
+- Clone [tcomment_vim](https://github.com/tomtom/tcomment_vim) on first install
 
 ## Features
 
@@ -31,8 +31,8 @@ Vim (including `vi` when it runs Vim) and Neovim share [one config](vim/vimrc)
 and use built-in highlighting for `.json` and `.jsonc`. Trailing commas are
 flagged in strict JSON but not in JSONC.
 
-In JSONC and other languages that support comments, press `\c` followed by
-`Space` to toggle comments on the current line or visual selection.
+In JSONC and other languages that support comments, press `\cc` or `\uc` to
+toggle comments on the current line or visual selection.
 
 The installer links `~/.vimrc` and `~/.config/nvim/init.vim` (respecting
 `XDG_CONFIG_HOME`). It leaves Neovim alone if you already have an `init.lua`.
